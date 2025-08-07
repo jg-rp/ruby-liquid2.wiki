@@ -1,5 +1,3 @@
-# Example front matter template loader
-
 ```ruby
 require "yaml"
 require "liquid2"
