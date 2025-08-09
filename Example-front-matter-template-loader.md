@@ -20,13 +20,13 @@ class FrontMatterLoader < Liquid2::FileSystemLoader
 
     # Look for YAML formatted front matter surrounded by `---`.
     if text =~ /\A---\s*\n(.*?)\n---\s*\n(.*)/m
-      # TODO: Validate, clean, and/or manipulate data.
-      # In this example we simply add all data to Liquid2::TemplateSource.matter,
-      # which gets merged with environment and template global data.
+      # TODO: Validate, clean and/or manipulate data.
       data = YAML.safe_load(Regexp.last_match(1)) || {}
       text = Regexp.last_match(2)
     end
 
+    # In this example we simply add all data to Liquid2::TemplateSource.matter,
+    # which gets merged with environment and template global data.
     Liquid2::TemplateSource.new(
       source: text, name: path.to_s, up_to_date: up_to_date, matter: data,
     )
