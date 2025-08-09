@@ -73,7 +73,7 @@ class YieldTag < Liquid2::Tag
   def render(context, buffer)
     if @content_name.empty?
       # Write "body" content to the output buffer.
-      (buffer << context.tag_namespace.dig(:content, "")) || ""
+      buffer << (context.tag_namespace.dig(:content, "") || "")
     else
       # Concatenate content with @content_name and write it to the output buffer.
       buffer << (context.tag_namespace.dig(:content, @content_name) || []).join
