@@ -1,6 +1,6 @@
-This example shows a reasonabl approximation of layouts, `<% content_for %>` and `<%= yield %>`, similar to that found in Ruby on Rails.
+This example shows a reasonable approximation of layouts, `<% content_for %>` and `<%= yield %>`, similar to that found in Ruby on Rails.
 
-Due to fundamental limitation of Liquid syntax, we use _tags_ (`{% tag_name ... %}`) both for defining **and** yielding content, so our tags are `{% content name %}` and `{% yield name %}`. `{% yield %}` without a name renders "body" content.
+Due to fundamental limitations of Liquid syntax, we use _tags_ (`{% tag_name ... %}`) both for defining **and** yielding content, so our tags are `{% content name %}` and `{% yield name %}`. `{% yield %}` without a name renders "body" content.
 
 Changing markup delimiters to `<%`, `<%=` and `%>` will not work until https://github.com/jg-rp/ruby-liquid2/issues/23 is resolved. 
 
