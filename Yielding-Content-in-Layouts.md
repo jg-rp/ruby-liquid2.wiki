@@ -1,6 +1,8 @@
-This example shows a reasonable Liquid approximation of layouts, `<% content_for %>` and `<%= yield %>`, similar to that found in Ruby on Rails.
+This example shows a reasonabl approximation of layouts, `<% content_for %>` and `<%= yield %>`, similar to that found in Ruby on Rails.
 
 Due to fundamental limitation of Liquid syntax, we use _tags_ (`{% tag_name ... %}`) both for defining **and** yielding content, so our tags are `{% content name %}` and `{% yield name %}`. `{% yield %}` without a name renders "body" content.
+
+Changing markup delimiters to `<%`, `<%=` and `%>` will not work until https://github.com/jg-rp/ruby-liquid2/issues/23 is resolved. 
 
 ```ruby
 # frozen_string_literal: true
@@ -54,10 +56,10 @@ class YieldTag < Liquid2::Tag
     name = if %i[token_word
                  token_single_quote_string
                  token_double_quote_string].include?(parser.current_kind)
-        parser.parse_name
-      else
-        ""
-      end
+             parser.parse_name
+           else
+             ""
+           end
 
     parser.carry_whitespace_control
     parser.eat(:token_tag_end)
@@ -71,18 +73,20 @@ class YieldTag < Liquid2::Tag
   end
 
   def render(context, buffer)
-    if @content_name.empty?
-      # Write "body" content to the output buffer.
-      buffer << (context.tag_namespace.dig(:content, "") || "")
-    else
-      # Concatenate content with @content_name and write it to the output buffer.
-      buffer << (context.tag_namespace.dig(:content, @content_name) || []).join
-    end
+    buffer << if @content_name.empty?
+                # Write "body" content to the output buffer.
+                context.tag_namespace.dig(:content, "") || ""
+              else
+                # Concatenate content with @content_name and write it to the output buffer.
+                (context.tag_namespace.dig(:content, @content_name) || []).join
+              end
   end
 end
 ```
 
 ## Example Usage
+
+We're using `{% include %}` in this example. `{% render %}` wont work until https://github.com/jg-rp/ruby-liquid2/issues/24 is resolved.
 
 ```ruby
 # ... continued from above
@@ -155,7 +159,7 @@ puts output_buffer
 
 ## Output
 
-Notice that Liquid preserves whitespace around tags by default.
+Notice that Liquid preserves whitespace around tags by default. Track the automatic trimming feature at https://github.com/jg-rp/ruby-liquid2/issues/25.
 
 ```html
 <html>
