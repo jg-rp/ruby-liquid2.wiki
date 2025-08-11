@@ -171,6 +171,10 @@ template = env.get_template("index")
 # `{% content %}` tags store their content on the render context. Normally, using
 # `Template#render`, we don't get to see the render context instance. But we need
 # it here later so that the layout can use said content.
+#
+# This and most of what follows would be unnecessary if `template` ("index" in our
+# example) declared its intended layout with yet another custom tag, like
+# `{% layout some_layout %}`.
 context = Liquid2::RenderContext.new(template)
 
 # An intermediate buffer to store "body" content.
