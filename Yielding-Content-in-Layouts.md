@@ -23,6 +23,14 @@ Due to fundamental limitations of Liquid syntax, we use _tags_ (`{% tag_name ...
 
 ## Tag Implementations
 
+Here we define two classes that inherit from `Liquid2::Tag`. The static `parse` method is responsible for returning a new instance of the class. And the `render` instance method is responsible for writing rendered content to the output buffer or updating the render context.
+
+`ContentTag` implements a _block_ tag. That's one with a start and end block with more Liquid markup in between. We've chosen `{% content %}` and `{% endcontent %}` because it looks slightly better than `{% endcontentfor %}` or `{% endcontent_for %}`.
+
+`YieldTag` implements an _inline_ tag. That's a tag without an "end" tag and associated block. Whereas `{% content some_name %}` enforces the presence of a name, with `{% yield %}` the name is optional.
+
+Notice that tags can output text or not, whether they are inline or block tags.
+
 ```ruby
 # frozen_string_literal: true
 
@@ -68,6 +76,8 @@ class ContentTag < Liquid2::Tag
 end
 
 class YieldTag < Liquid2::Tag
+  attr_reader :content_name
+
   # @param token [[Symbol, String?, Integer]]
   # @param parser [Parser]
   # @return [YieldTag]
