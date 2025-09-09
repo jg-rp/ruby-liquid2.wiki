@@ -1,3 +1,6 @@
+> [!iMPORTANT]
+> The code on this page requires **Ruby Liquid2 version 0.4.0** or later.
+
 ## Introduction
 
 This page demonstrates how to implement a layout system in Ruby Liquid2 by creating two custom tags, `{% content %}` and `{% yield %}`.
