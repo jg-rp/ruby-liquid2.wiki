@@ -1,11 +1,17 @@
 ## Introduction
 
-This example shows a reasonable approximation of layouts, `<% content_for %>` and `<%= yield %>`, similar to that found in Ruby on Rails.
+This page demonstrates how to implement a layout system in Ruby Liquid2 by creating two custom tags, `{% content %}` and `{% yield %}`.
 
-Due to fundamental limitations of Liquid syntax, we use _tags_ (`{% tag_name ... %}`) both for defining **and** yielding content, so our tags are `{% content name %}` and `{% yield name %}`. `{% yield %}` without a name renders "body" content.
+The goal is to approximate Rails’ `<% content_for %>` and `<%= yield %>` helpers, which allow you to capture content in one place and render it elsewhere (often inside a layout).
+
+Because of Liquid’s syntax rules, we're going to expresses both defining and yielding content through **tags** (`{% ... %}`). In this example:
+
+- `{% content name %}` - defines a named content block.
+- `{% yield name %}` - renders that named block.
+- `{% yield %}` without a name - renders the default **"body"** content.
 
 > [!TIP]
-> We could change Liquid markup delimiters to match Rails too.
+> If you prefer Rails-style delimiters, you can configure Ruby Liquid2 to use `<% %>` and `<%= %>` instead of the default Liquid braces:
 > ```ruby
 > env = Liquid2::Environment.new(
 >   markup_out_start: "<%=",
