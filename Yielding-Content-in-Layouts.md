@@ -36,9 +36,19 @@ Every custom tag in Ruby Liquid2 must implement two required methods defined by 
 - `Liquid2::Tag.parse` - a class method that constructs and returns a new tag instance.
 - `#render` - an instance method that writes output to the buffer and/or updates the render context.
 
-Class `ContentTag` implements a block tag, meaning it has both a start and an end (`{% content %}` ... `{% endcontent %}`) and can wrap additional Liquid markup inside. We've chosen the shorter `{% endcontent %}` syntax rather than `{% endcontentfor %}` or `{% endcontent_for %}` for readability.
+Below is the full Ruby implementation of the two custom tags. Together they provide the mechanism for defining and yielding named content blocks in Ruby Liquid2.
 
-Class `YieldTag` implements an inline tag, which has no corresponding end tag or inner block. Unlike `{% content some_name %}`, which always requires a name, `{% yield %}` makes the name optional.
+`ContentTag`
+
+- A block tag with start and end markers (`{% content %} ... {% endcontent %}`).
+- Captures its inner markup, renders it into a buffer, and stores it in the render context under a given name.
+- Does not produce direct output - it only mutates the context for later use by `{% yield %}`.
+
+`YieldTag`
+
+- An inline tag with no corresponding end tag.
+- Reads from the render context and writes stored content into the output buffer.
+- If no name is given, defaults to the "body" content.
 
 ```ruby
 # frozen_string_literal: true
